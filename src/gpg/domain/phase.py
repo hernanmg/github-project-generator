@@ -1,6 +1,9 @@
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 
 from gpg.domain.entity import Entity
+from gpg.domain.epic import Epic
 
 
 @dataclass(slots=True)
@@ -10,7 +13,7 @@ class Phase(Entity):
     name: str
     description: str = ""
 
-    epics: list = field(default_factory=list)
+    epics: list[Epic] = field(default_factory=list)
 
-    def add_epic(self, epic) -> None:
+    def add_epic(self, epic: Epic) -> None:
         self.epics.append(epic)
