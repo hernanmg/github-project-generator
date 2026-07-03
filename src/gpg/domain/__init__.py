@@ -4,7 +4,7 @@ from gpg.domain.exceptions import DomainError
 from gpg.domain.value_objects import Color, Estimate
 from gpg.domain.project import Project
 from gpg.domain.phase import Phase
-
+from gpg.domain.epic import Epic
 
 
 __all__ = [
@@ -16,4 +16,5 @@ __all__ = [
     "DomainError",
     "Project",
     "Phase",
+    "Epic",
 ]
