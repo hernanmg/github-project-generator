@@ -107,30 +107,62 @@ Validated configuration.
 
 ---
 
-# Stage 3 — Build
+# Stage 3 — Resolve
 
 Purpose:
 
-Transform validated configuration into the Domain Model.
+Resolve every internal reference defined in the validated configuration.
+
+Responsibilities:
+
+- Resolve entity references
+- Resolve parent-child relationships
+- Resolve dependencies
+- Resolve cross-file references
+- Detect circular references
+- Build an internal reference graph
+
+Examples:
+
+Feature → Epic
+
+Task → Feature
+
+Milestone → Phase
+
+Output:
+
+A fully resolved configuration ready to be transformed into the Domain Model.
+
+The Resolve stage never creates domain entities.
+
+Its only responsibility is connecting validated configuration objects.
+
+---
+
+# Stage 4 — Build
+
+Purpose:
+
+Transform the resolved configuration into the Domain Model.
 
 Responsibilities:
 
 - Create domain entities
-- Resolve relationships
+- Build aggregate roots
 - Normalize values
-- Build object graph
+- Produce the Project Model
 
 Output:
 
 Project Model
 
-At this point the application no longer works with YAML.
+After this stage, the application no longer works with configuration objects.
 
-Everything becomes strongly typed domain objects.
+All subsequent stages operate exclusively on the Domain Model.
 
----
 
-# Stage 4 — Plan
+# Stage 5 — Plan
 
 Purpose:
 
@@ -162,7 +194,7 @@ It only computes differences.
 
 ---
 
-# Stage 5 — Apply
+# Stage 6 — Apply
 
 Purpose:
 
@@ -182,7 +214,7 @@ It only executes them.
 
 ---
 
-# Stage 6 — Report
+# Stage 7 — Report
 
 Purpose:
 
