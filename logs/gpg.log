@@ -1,0 +1,3 @@
+2026-07-03 10:39:01,269 | INFO     | gpg | Application started.
+2026-07-03 10:39:01,270 | WARNING  | gpg | This is a warning.
+2026-07-03 10:39:22,177 | ERROR    | gpg | This is an error.
