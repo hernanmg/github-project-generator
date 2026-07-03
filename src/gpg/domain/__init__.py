@@ -2,6 +2,10 @@ from gpg.domain.entity import Entity
 from gpg.domain.enums import Priority, Status
 from gpg.domain.exceptions import DomainError
 from gpg.domain.value_objects import Color, Estimate
+from gpg.domain.project import Project
+from gpg.domain.phase import Phase
+
+
 
 __all__ = [
     "Entity",
@@ -10,4 +14,6 @@ __all__ = [
     "Estimate",
     "Color",
     "DomainError",
+    "Project",
+    "Phase",
 ]
