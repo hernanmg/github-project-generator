@@ -6,6 +6,8 @@ import typer
 from gpg import __version__
 from gpg.config import ConfigurationLoader
 from gpg.validation import ConfigurationValidator
+from gpg.planner import Planner
+from gpg.reporting import Reporter
 
 app = typer.Typer(
     name="gpg",
@@ -53,6 +55,48 @@ def version() -> None:
     """Display the application version."""
 
     typer.echo(f"GPG {__version__}")
+
+@app.command()
+def plan(
+    project: Annotated[
+        Path,
+        typer.Argument(
+            help="Path to the project directory.",
+            exists=True,
+            file_okay=False,
+            dir_okay=True,
+            readable=True,
+            resolve_path=True,
+        ),
+    ],
+) -> None:
+    """Generate a dry-run execution plan."""
+
+    loader = ConfigurationLoader()
+    validator = ConfigurationValidator()
+
+    configuration = loader.load(project)
+    result = validator.validate(configuration)
+
+    if not result.valid:
+        typer.secho(
+            "✗ Configuration is invalid.",
+            fg=typer.colors.RED,
+        )
+
+        for error in result.errors:
+            typer.echo(f"  - {error}")
+
+        raise typer.Exit(code=1)
+
+    planner = Planner()
+    reporter = Reporter()
+
+    plan = planner.plan()
+
+    reporter.show(plan)
+
+    raise typer.Exit(code=0)
 
 
 def main() -> None:
