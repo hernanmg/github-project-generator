@@ -7,6 +7,10 @@ from gpg.domain.phase import Phase
 from gpg.domain.epic import Epic
 from gpg.domain.feature import Feature
 from gpg.domain.task import Task
+from gpg.domain.custom_field import CustomField
+from gpg.domain.label import Label
+from gpg.domain.milestone import Milestone
+from gpg.domain.view import View
 
 
 __all__ = [
@@ -21,4 +25,8 @@ __all__ = [
     "Epic",
     "Feature",
     "Task",
+    "CustomField",
+    "Label",
+    "Milestone",
+    "View",
 ]
