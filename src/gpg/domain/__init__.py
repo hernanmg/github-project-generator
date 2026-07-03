@@ -6,6 +6,7 @@ from gpg.domain.project import Project
 from gpg.domain.phase import Phase
 from gpg.domain.epic import Epic
 from gpg.domain.feature import Feature
+from gpg.domain.task import Task
 
 
 __all__ = [
@@ -19,4 +20,5 @@ __all__ = [
     "Phase",
     "Epic",
     "Feature",
+    "Task",
 ]
