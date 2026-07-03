@@ -5,6 +5,7 @@ from gpg.domain.value_objects import Color, Estimate
 from gpg.domain.project import Project
 from gpg.domain.phase import Phase
 from gpg.domain.epic import Epic
+from gpg.domain.feature import Feature
 
 
 __all__ = [
@@ -17,4 +18,5 @@ __all__ = [
     "Project",
     "Phase",
     "Epic",
+    "Feature",
 ]
