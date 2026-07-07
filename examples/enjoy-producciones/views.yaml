@@ -1,0 +1,12 @@
+views:
+  - id: board
+    name: Board
+    layout: board
+
+  - id: table
+    name: Table
+    layout: table
+
+  - id: roadmap
+    name: Roadmap
+    layout: roadmap
