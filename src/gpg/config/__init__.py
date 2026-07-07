@@ -1,7 +1,7 @@
-from gpg.config.loader import ConfigurationLoader
-from gpg.config.models import ProjectConfiguration
+from gpg.config.environment import Environment
+from gpg.config.settings import GitHubSettings
 
 __all__ = [
-    "ConfigurationLoader",
-    "ProjectConfiguration",
+    "Environment",
+    "GitHubSettings",
 ]
