@@ -1,24 +1,27 @@
-from gpg.infrastructure.github import GraphQLClient
+from gpg.infrastructure.github import (
+    GraphQLClient,
+)
+from gpg.infrastructure.github.query_loader import (
+    QueryLoader,
+)
 
 
 class ProjectRepository:
-    """Repository for GitHub Projects."""
 
     def __init__(
         self,
         graphql: GraphQLClient,
+        loader: QueryLoader,
     ) -> None:
+
         self._graphql = graphql
+
+        self._loader = loader
 
     def viewer(self) -> dict:
 
-        query = """
-        query {
-            viewer {
-                id
-                login
-            }
-        }
-        """
+        query = self._loader.load_query(
+            "viewer.graphql"
+        )
 
         return self._graphql.execute(query)["viewer"]
