@@ -11,7 +11,7 @@ from gpg.parser.models import (
     ViewDto,
 )
 from gpg.parser.project_parser import ProjectParser
-
+from gpg.parser.labels_parser import LabelsParser
 
 __all__ = [
     "ProjectDto",
@@ -25,4 +25,5 @@ __all__ = [
     "PhaseDto",
     "ParsedConfiguration",
     "ProjectParser",
+    "LabelsParser",
 ]

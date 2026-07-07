@@ -1,0 +1,16 @@
+labels:
+  - id: backend
+    name: Backend
+    color: "0052CC"
+
+  - id: frontend
+    name: Frontend
+    color: "1D76DB"
+
+  - id: bug
+    name: Bug
+    color: "D73A4A"
+
+  - id: enhancement
+    name: Enhancement
+    color: "A2EEEF"
