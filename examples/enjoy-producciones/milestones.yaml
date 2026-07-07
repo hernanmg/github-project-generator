@@ -1,0 +1,12 @@
+milestones:
+  - id: foundation
+    title: Foundation
+    description: Initial project setup
+
+  - id: mvp
+    title: MVP
+    description: Minimum Viable Product
+
+  - id: v1
+    title: Version 1.0
+    description: First production release

@@ -12,6 +12,8 @@ from gpg.parser.models import (
 )
 from gpg.parser.project_parser import ProjectParser
 from gpg.parser.labels_parser import LabelsParser
+from gpg.parser.milestones_parser import MilestonesParser
+
 
 __all__ = [
     "ProjectDto",
@@ -26,4 +28,5 @@ __all__ = [
     "ParsedConfiguration",
     "ProjectParser",
     "LabelsParser",
+    "MilestonesParser",
 ]
