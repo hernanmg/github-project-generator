@@ -1,0 +1,43 @@
+id: foundation
+
+name: Foundation
+
+description: Initial project setup
+
+epics:
+
+  - id: architecture
+
+    name: Architecture
+
+    description: Project architecture
+
+    features:
+
+      - id: domain
+
+        name: Domain Model
+
+        description: Domain layer
+
+        tasks:
+
+          - id: entities
+            name: Create entities
+
+          - id: relationships
+            name: Implement relationships
+
+      - id: parser
+
+        name: Parser
+
+        description: YAML parsing
+
+        tasks:
+
+          - id: project-parser
+            name: Project parser
+
+          - id: backlog-parser
+            name: Backlog parser
