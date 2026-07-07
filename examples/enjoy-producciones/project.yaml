@@ -1,0 +1,10 @@
+name: Enjoy Producciones
+
+description: >
+  Infrastructure as Code project for managing GitHub Projects.
+
+owner: hernanmilers
+
+repository: project-generator
+
+visibility: private

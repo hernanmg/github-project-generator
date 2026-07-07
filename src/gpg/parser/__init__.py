@@ -10,6 +10,8 @@ from gpg.parser.models import (
     TaskDto,
     ViewDto,
 )
+from gpg.parser.project_parser import ProjectParser
+
 
 __all__ = [
     "ProjectDto",
@@ -22,4 +24,5 @@ __all__ = [
     "EpicDto",
     "PhaseDto",
     "ParsedConfiguration",
+    "ProjectParser",
 ]
