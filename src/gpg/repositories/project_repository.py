@@ -46,3 +46,19 @@ class ProjectRepository(BaseRepository):
         )
 
         return data["createProjectV2"]["projectV2"]
+    
+
+    def get_project(
+        self,
+        number: int,
+    ) -> dict[str, Any] | None:
+
+        data = self.query(
+            "get_project.graphql",
+            {
+                "owner": self._context.viewer_login,
+                "number": number,
+            },
+        )
+
+        return data["user"]["projectV2"]
