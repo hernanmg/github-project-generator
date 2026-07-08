@@ -2,9 +2,10 @@ from typing import Any
 
 from gpg.infrastructure.github import GraphQLClient
 from gpg.infrastructure.github.query_loader import QueryLoader
+from gpg.repositories.base_repository import BaseRepository
 
 
-class ProjectRepository:
+class ProjectRepository(BaseRepository):
 
     def __init__(
         self,
@@ -12,25 +13,40 @@ class ProjectRepository:
         loader: QueryLoader,
     ) -> None:
 
-        self._graphql = graphql
-        self._loader = loader
+        super().__init__(
+            graphql,
+            loader,
+        )
 
     def viewer(self) -> dict[str, Any]:
 
-        query = self._loader.load_query(
-            "viewer.graphql"
-        )
+        data = self.query("viewer.graphql")
 
-        return self._graphql.execute(query)["viewer"]
+        return data["viewer"]
 
     def list_projects(
         self,
     ) -> list[dict[str, Any]]:
 
-        query = self._loader.load_query(
+        data = self.query(
             "list_projects.graphql"
         )
 
-        data = self._graphql.execute(query)
-
         return data["viewer"]["projectsV2"]["nodes"]
+    
+    def create_project(
+        self,
+        title: str,
+    ) -> dict[str, Any]:
+
+        viewer = self.viewer()
+
+        data = self.mutation(
+            "create_project.graphql",
+            {
+                "ownerId": viewer["id"],
+                "title": title,
+            },
+        )
+
+        return data["createProjectV2"]["projectV2"]
