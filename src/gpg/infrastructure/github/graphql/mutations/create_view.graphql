@@ -1,0 +1,27 @@
+mutation CreateView(
+    $projectId: ID!
+    $name: String!
+    $layout: ProjectV2ViewLayout!
+) {
+
+    createProjectV2View(
+        input: {
+            projectId: $projectId
+            name: $name
+            layout: $layout
+        }
+    ) {
+
+        projectV2View {
+
+            id
+
+            name
+
+            layout
+
+        }
+
+    }
+
+}

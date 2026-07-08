@@ -1,0 +1,27 @@
+query ListViews(
+    $projectId: ID!
+) {
+
+    node(id: $projectId) {
+
+        ... on ProjectV2 {
+
+            views(first: 100) {
+
+                nodes {
+
+                    id
+
+                    name
+
+                    layout
+
+                }
+
+            }
+
+        }
+
+    }
+
+}
