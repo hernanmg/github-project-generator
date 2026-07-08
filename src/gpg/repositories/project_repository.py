@@ -2,9 +2,10 @@ from typing import Any
 
 from gpg.infrastructure.github import GraphQLClient
 from gpg.infrastructure.github.context import GitHubContext
+from gpg.infrastructure.github.models.github_project import GitHubProject
 from gpg.infrastructure.github.query_loader import QueryLoader
 from gpg.repositories.base_repository import BaseRepository
-
+from gpg.infrastructure.github.mappers import GitHubProjectMapper
 
 class ProjectRepository(BaseRepository):
 
@@ -24,18 +25,21 @@ class ProjectRepository(BaseRepository):
 
     def list_projects(
         self,
-    ) -> list[dict[str, Any]]:
+    ) -> list[GitHubProject]:
 
         data = self.query(
             "list_projects.graphql"
         )
 
-        return data["viewer"]["projectsV2"]["nodes"]
-    
+        return [
+                GitHubProjectMapper.from_graphql(project)
+                for project in data["viewer"]["projectsV2"]["nodes"]
+            ]    
+
     def create_project(
         self,
         title: str,
-    ) -> dict[str, Any]:
+    ) -> GitHubProject:
 
         data = self.mutation(
             "create_project.graphql",
@@ -45,13 +49,15 @@ class ProjectRepository(BaseRepository):
             },
         )
 
-        return data["createProjectV2"]["projectV2"]
-    
+        return GitHubProjectMapper.from_graphql(
+                data["createProjectV2"]["projectV2"]
+            )    
+
 
     def get_project(
         self,
         number: int,
-    ) -> dict[str, Any] | None:
+    ) -> GitHubProject  | None:
 
         data = self.query(
             "get_project.graphql",
@@ -61,4 +67,9 @@ class ProjectRepository(BaseRepository):
             },
         )
 
-        return data["user"]["projectV2"]
+        project = data["user"]["projectV2"]
+
+        if project is None:
+                return None
+       
+        return GitHubProjectMapper.from_graphql(project)

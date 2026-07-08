@@ -7,6 +7,7 @@ from gpg.infrastructure.github import (
 from gpg.infrastructure.github.query_loader import QueryLoader
 from gpg.repositories.base_repository import BaseRepository
 from gpg.infrastructure.github.models import GitHubField
+from gpg.infrastructure.github.mappers import GitHubFieldMapper
 
 class FieldRepository(BaseRepository):
     """Repository for GitHub Project fields."""
@@ -27,7 +28,7 @@ class FieldRepository(BaseRepository):
     def list_fields(
         self,
         project_id: str,
-    ) -> list[dict[str, Any]]:
+    ) -> list[GitHubField]:
 
         data = self.query(
             "list_fields.graphql",
@@ -36,19 +37,10 @@ class FieldRepository(BaseRepository):
             },
         )
 
-        fields = []
-
-        for node in data["node"]["fields"]["nodes"]:
-
-            fields.append(
-                GitHubField(
-                    id=node["id"],
-                    name=node["name"],
-                    data_type=node["dataType"],
-                )
-            )
-
-        return fields
+        return [
+        GitHubFieldMapper.from_graphql(field)
+        for field in data["node"]["fields"]["nodes"]
+    ]
     
 
     def create_text_field(
@@ -67,8 +59,6 @@ class FieldRepository(BaseRepository):
 
         field = data["createProjectV2Field"]["projectV2Field"]
 
-        return GitHubField(
-            id=field["id"],
-            name=field["name"],
-            data_type=field["dataType"],
-        )
+        return GitHubFieldMapper.from_graphql(
+        data["createProjectV2Field"]["projectV2Field"]
+    )
