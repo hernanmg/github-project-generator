@@ -1,19 +1,24 @@
 from typing import Any
 
-from gpg.infrastructure.github import GraphQLClient
+from gpg.infrastructure.github import (
+    GitHubContext,
+    GraphQLClient,
+)
 from gpg.infrastructure.github.query_loader import QueryLoader
 
 
 class BaseRepository:
-    """Base repository for GitHub resources."""
 
     def __init__(
         self,
         graphql: GraphQLClient,
         loader: QueryLoader,
+        context: GitHubContext,
     ) -> None:
+
         self._graphql = graphql
         self._loader = loader
+        self._context = context
 
     def query(
         self,

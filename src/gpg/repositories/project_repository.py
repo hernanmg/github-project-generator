@@ -1,6 +1,7 @@
 from typing import Any
 
 from gpg.infrastructure.github import GraphQLClient
+from gpg.infrastructure.github.context import GitHubContext
 from gpg.infrastructure.github.query_loader import QueryLoader
 from gpg.repositories.base_repository import BaseRepository
 
@@ -11,18 +12,15 @@ class ProjectRepository(BaseRepository):
         self,
         graphql: GraphQLClient,
         loader: QueryLoader,
+        context: GitHubContext,
     ) -> None:
 
         super().__init__(
             graphql,
             loader,
+            context,
         )
 
-    def viewer(self) -> dict[str, Any]:
-
-        data = self.query("viewer.graphql")
-
-        return data["viewer"]
 
     def list_projects(
         self,
@@ -39,12 +37,10 @@ class ProjectRepository(BaseRepository):
         title: str,
     ) -> dict[str, Any]:
 
-        viewer = self.viewer()
-
         data = self.mutation(
             "create_project.graphql",
             {
-                "ownerId": viewer["id"],
+                "ownerId": self._context.viewer_id,
                 "title": title,
             },
         )
