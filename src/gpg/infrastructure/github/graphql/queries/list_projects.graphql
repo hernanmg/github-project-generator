@@ -1,0 +1,27 @@
+query ListProjects {
+
+  viewer {
+
+    projectsV2(
+      first: 100
+    ) {
+
+      nodes {
+
+        id
+
+        number
+
+        title
+
+        shortDescription
+
+        closed
+
+      }
+
+    }
+
+  }
+
+}
