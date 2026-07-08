@@ -1,0 +1,30 @@
+mutation CreateTextField(
+    $projectId: ID!
+    $name: String!
+) {
+
+    createProjectV2Field(
+        input: {
+            projectId: $projectId
+            dataType: TEXT
+            name: $name
+        }
+    ) {
+
+        projectV2Field {
+
+            ... on ProjectV2Field {
+
+                id
+
+                name
+
+                dataType
+
+            }
+
+        }
+
+    }
+
+}

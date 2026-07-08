@@ -37,3 +37,20 @@ class FieldRepository(BaseRepository):
         )
 
         return data["node"]["fields"]["nodes"]
+    
+
+    def create_text_field(
+        self,
+        project_id: str,
+        name: str,
+    ) -> dict[str, Any]:
+
+        data = self.mutation(
+            "create_text_field.graphql",
+            {
+                "projectId": project_id,
+                "name": name,
+            },
+        )
+
+        return data["createProjectV2Field"]["projectV2Field"]
