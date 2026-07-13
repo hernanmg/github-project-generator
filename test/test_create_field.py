@@ -1,47 +1,12 @@
-from gpg.config import Environment
-from gpg.infrastructure.github import (
-    GitHubClient,
-    GitHubContextFactory,
-    GraphQLClient,
-)
-from gpg.infrastructure.github.query_loader import QueryLoader
-from gpg.repositories import (
-    FieldRepository,
-    ProjectRepository,
-)
+from gpg.container import ApplicationContainer
 
-environment = Environment()
+container = ApplicationContainer()
 
-client = GitHubClient(
-    environment.github_settings,
-)
-
-graphql = GraphQLClient(client)
-
-loader = QueryLoader()
-
-context = GitHubContextFactory(
-    graphql,
-    loader,
-).create()
-
-project_repository = ProjectRepository(
-    graphql,
-    loader,
-    context,
-)
-
-field_repository = FieldRepository(
-    graphql,
-    loader,
-    context,
-)
-
-project = project_repository.get_project(3)
+project = container.project_repository.get_project(3)
 
 assert project is not None
-field = field_repository.create_text_field(
-    project["id"],
+field = container.field_repository.create_text_field(
+    project.id if project is not None else "",
     "Sprint",
 )
 
