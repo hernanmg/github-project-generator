@@ -1,16 +1,16 @@
+from gpg.domain.custom_field import CustomField
 from gpg.infrastructure.yaml.models import ParsedYaml
-from gpg.parser.models import CustomFieldDto
 
 
 class FieldsParser:
-    """Parses fields.yaml into CustomFieldDto objects."""
+    """Parses fields.yaml into CustomField objects."""
 
-    def parse(self, yaml: ParsedYaml) -> list[CustomFieldDto]:
-        fields: list[CustomFieldDto] = []
+    def parse(self, yaml: ParsedYaml) -> list[CustomField]:
+        fields: list[CustomField] = []
 
         for item in yaml.data.get("fields", []):
             fields.append(
-                CustomFieldDto(
+                CustomField(
                     id=item["id"],
                     name=item["name"],
                     field_type=item["type"],

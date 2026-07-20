@@ -1,16 +1,16 @@
+from gpg.domain.view import View
 from gpg.infrastructure.yaml.models import ParsedYaml
-from gpg.parser.models import ViewDto
 
 
 class ViewsParser:
-    """Parses views.yaml into ViewDto objects."""
+    """Parses views.yaml into View objects."""
 
-    def parse(self, yaml: ParsedYaml) -> list[ViewDto]:
-        views: list[ViewDto] = []
+    def parse(self, yaml: ParsedYaml) -> list[View]:
+        views: list[View] = []
 
         for item in yaml.data.get("views", []):
             views.append(
-                ViewDto(
+                View(
                     id=item["id"],
                     name=item["name"],
                     layout=item["layout"],

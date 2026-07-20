@@ -1,16 +1,16 @@
+from gpg.domain.milestone import Milestone
 from gpg.infrastructure.yaml.models import ParsedYaml
-from gpg.parser.models import MilestoneDto
 
 
 class MilestonesParser:
-    """Parses milestones.yaml into MilestoneDto objects."""
+    """Parses milestones.yaml into Milestone objects."""
 
-    def parse(self, yaml: ParsedYaml) -> list[MilestoneDto]:
-        milestones: list[MilestoneDto] = []
+    def parse(self, yaml: ParsedYaml) -> list[Milestone]:
+        milestones: list[Milestone] = []
 
         for item in yaml.data.get("milestones", []):
             milestones.append(
-                MilestoneDto(
+                Milestone(
                     id=item["id"],
                     title=item["title"],
                     description=item.get("description", ""),

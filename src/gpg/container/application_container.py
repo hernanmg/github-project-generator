@@ -12,6 +12,7 @@ from gpg.repositories import (
     ProjectRepository,
     ViewRepository,
 )
+from gpg.builders import ProjectBuilder
 
 
 class ApplicationContainer:
@@ -61,4 +62,8 @@ class ApplicationContainer:
             graphql,
             loader,
             context,
+        )
+
+        self.project_builder = ProjectBuilder(
+            self.project_repository,
         )

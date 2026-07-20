@@ -1,16 +1,16 @@
+from gpg.domain.label import Label
 from gpg.infrastructure.yaml.models import ParsedYaml
-from gpg.parser.models import LabelDto
 
 
 class LabelsParser:
-    """Parses labels.yaml into LabelDto objects."""
+    """Parses labels.yaml into Label objects."""
 
-    def parse(self, yaml: ParsedYaml) -> list[LabelDto]:
-        labels: list[LabelDto] = []
+    def parse(self, yaml: ParsedYaml) -> list[Label]:
+        labels: list[Label] = []
 
         for item in yaml.data.get("labels", []):
             labels.append(
-                LabelDto(
+                Label(
                     id=item["id"],
                     name=item["name"],
                     color=item["color"],
