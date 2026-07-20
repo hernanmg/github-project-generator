@@ -8,16 +8,16 @@ class ProjectBuilder:
 
     def __init__(
         self,
-        repository: ProjectRepository,
+        project_repository: ProjectRepository,
     ) -> None:
 
-        self._repository = repository
+        self._project_repository = project_repository
 
     def build(
         self,
         project: Project,
     ) -> GitHubProject:
 
-        return self._repository.create_project(
+        return self._project_repository.create_project(
             project.name,
         )

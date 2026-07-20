@@ -1,3 +1,4 @@
+from gpg.builders import ProjectBuilder
 from gpg.config import Environment
 from gpg.infrastructure.github import (
     GitHubClient,
@@ -12,7 +13,6 @@ from gpg.repositories import (
     ProjectRepository,
     ViewRepository,
 )
-from gpg.builders import ProjectBuilder
 
 
 class ApplicationContainer:
@@ -21,9 +21,9 @@ class ApplicationContainer:
 
         environment = Environment()
 
-        settings = environment.github_settings
-
-        client = GitHubClient(settings)
+        client = GitHubClient(
+            environment.github_settings,
+        )
 
         graphql = GraphQLClient(client)
 
