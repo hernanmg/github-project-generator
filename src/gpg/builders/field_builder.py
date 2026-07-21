@@ -1,8 +1,12 @@
+from dataclasses import fields
+
 from gpg.domain import (
     CustomField,
     Project,
 )
 from gpg.infrastructure.github.models import GitHubProject
+from gpg.infrastructure.github.models.github_field import GitHubField
+from gpg.infrastructure.github.models.github_field import GitHubField
 from gpg.repositories import FieldRepository
 
 
@@ -17,27 +21,34 @@ class FieldBuilder:
         self._field_repository = field_repository
 
     def build(
-        self,
-        github_project: GitHubProject,
-        project: Project,
-    ) -> None:
+    self,
+    github_project: GitHubProject,
+    project: Project,
+    ) -> list[GitHubField]:
+
+        fields = []
 
         for field in project.fields:
-            self._create_field(
-                github_project,
-                field,
+
+            fields.append(
+                self._create_field(
+                    github_project,
+                    field,
+                )
             )
+
+        return fields
 
     def _create_field(
         self,
         github_project: GitHubProject,
         field: CustomField,
-    ) -> None:
+    ) -> GitHubField:
 
         match field.field_type:
 
             case "TEXT":
-                self._field_repository.create_text_field(
+                return self._field_repository.create_text_field(
                     github_project.id,
                     field.name,
                 )

@@ -26,48 +26,63 @@ class ItemBuilder:
     ) -> None:
 
         for phase in project.phases:
-            self._build_phase(
+            self._create_phase(
                 github_project,
                 phase,
             )
 
-    def _build_phase(
+    def _create_phase(
         self,
         github_project: GitHubProject,
         phase: Phase,
     ) -> None:
 
+        self._item_repository.create_draft_issue(
+            project_id=github_project.id,
+            title=phase.name,
+        )
+
         for epic in phase.epics:
-            self._build_epic(
+            self._create_epic(
                 github_project,
                 epic,
             )
 
-    def _build_epic(
+    def _create_epic(
         self,
         github_project: GitHubProject,
         epic: Epic,
     ) -> None:
 
+        self._item_repository.create_draft_issue(
+            project_id=github_project.id,
+            title=epic.name,
+        )
+
         for feature in epic.features:
-            self._build_feature(
+            self._create_feature(
                 github_project,
                 feature,
             )
 
-    def _build_feature(
+    def _create_feature(
         self,
         github_project: GitHubProject,
         feature: Feature,
     ) -> None:
 
+        self._item_repository.create_draft_issue(
+            project_id=github_project.id,
+            title=feature.name,
+        )
+
         for task in feature.tasks:
-            self._build_task(
+            self._create_task(
                 github_project,
                 task,
             )
 
-    def _build_task(
+    def _create_task(
         self,
         github_project: GitHubProject,
         task: Task,
