@@ -18,7 +18,7 @@ from gpg.repositories import (
     ProjectRepository,
     ViewRepository,
 )
-
+from gpg.generators import ProjectGenerator
 
 class ApplicationContainer:
 
@@ -83,4 +83,11 @@ class ApplicationContainer:
 
         self.item_builder = ItemBuilder(
             self.item_repository,
+        )
+
+        self.project_generator = ProjectGenerator(
+            self.project_builder,
+            self.field_builder,
+            self.view_builder,
+            self.item_builder,
         )
