@@ -1,5 +1,9 @@
-from gpg.builders import ProjectBuilder
-from gpg.builders.field_builder import FieldBuilder
+from gpg.builders import (
+    FieldBuilder,
+    ProjectBuilder,
+    ViewBuilder,
+    ItemBuilder
+)
 from gpg.config import Environment
 from gpg.infrastructure.github import (
     GitHubClient,
@@ -68,7 +72,15 @@ class ApplicationContainer:
         self.field_builder = FieldBuilder(
             self.field_repository,
         )
-        
+
         self.project_builder = ProjectBuilder(
             self.project_repository,
+        )
+
+        self.view_builder = ViewBuilder(
+            self.view_repository,
+        )
+
+        self.item_builder = ItemBuilder(
+            self.item_repository,
         )
