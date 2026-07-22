@@ -5,9 +5,7 @@ from gpg.builders import (
     ViewBuilder,
 )
 from gpg.domain import Project
-from gpg.generation.generation_context import GenerationContext
-from gpg.infrastructure.github.models import GitHubProject
-
+from gpg.generation import GenerationContext
 
 class ProjectGenerator:
     """Generates a GitHub Project from a domain project."""

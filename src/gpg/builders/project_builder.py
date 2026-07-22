@@ -1,6 +1,4 @@
-from matplotlib.style import context
 
-from gpg.domain import Project
 from gpg.repositories import ProjectRepository
 from gpg.generation import GenerationContext
 

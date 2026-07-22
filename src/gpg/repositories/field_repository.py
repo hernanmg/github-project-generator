@@ -1,6 +1,3 @@
-from typing import Any
-
-from distro import name
 
 from gpg.infrastructure.github import (
     GitHubContext,
@@ -38,7 +35,7 @@ class FieldRepository(BaseRepository):
                 "projectId": project_id,
             },
         )
-
+        
         return [
         GitHubFieldMapper.from_graphql(field)
         for field in data["node"]["fields"]["nodes"]

@@ -1,13 +1,8 @@
-from dataclasses import fields
-
-from matplotlib.style import context
 
 from gpg.domain import (
     CustomField,
-    Project,
 )
 from gpg.generation.generation_context import GenerationContext
-from gpg.infrastructure.github.models import GitHubProject
 from gpg.infrastructure.github.models.github_field import GitHubField
 from gpg.infrastructure.github.models.github_field import GitHubField
 from gpg.repositories import FieldRepository

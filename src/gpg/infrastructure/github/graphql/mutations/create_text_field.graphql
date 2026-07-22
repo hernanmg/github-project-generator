@@ -14,12 +14,13 @@ mutation CreateTextField(
         projectV2Field {
 
             ... on ProjectV2Field {
+            
+                options {
+                    id
 
-                id
+                    name
 
-                name
-
-                dataType
+                }
 
             }
 
