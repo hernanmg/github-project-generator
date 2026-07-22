@@ -1,29 +1,66 @@
 from dataclasses import dataclass, field
 
 from gpg.domain import Project
-from gpg.infrastructure.github.models import (
-    GitHubField,
-    GitHubItem,
-    GitHubProject,
-    GitHubView,
-)
+from gpg.infrastructure.github.models import GitHubProject
+from gpg.infrastructure.github.models.github_field import GitHubField
+from gpg.infrastructure.github.models.github_item import GitHubItem
+from gpg.infrastructure.github.models.github_view import GitHubView
 
+from .generation_index import GenerationIndex
 
-@dataclass(slots=True)
 class GenerationContext:
 
-    project: Project
+    def __init__(
+            self,
+            project: Project,
+        ) -> None:
 
-    github_project: GitHubProject | None = None
+            self.project = project
 
-    github_fields: list[GitHubField] = field(
-        default_factory=list,
-    )
+            self.github_project: GitHubProject | None = None
 
-    github_views: list[GitHubView] = field(
-        default_factory=list,
-    )
+            self.index = GenerationIndex()
 
-    github_items: list[GitHubItem] = field(
-        default_factory=list,
-    )
+    def register_item(
+        self,
+        domain_object: object,
+        github_item: GitHubItem,
+        ) -> None:
+
+        self.index.items[id(domain_object)] = github_item
+
+    def get_item(
+        self,
+        domain_object: object,
+        ) -> GitHubItem:
+
+        return self.index.items[id(domain_object)]
+    
+
+    def register_field(
+        self,
+        field: GitHubField,
+    ) -> None:
+
+        self.index.fields[field.name] = field
+
+    def get_field(
+        self,
+        name: str,
+    ) -> GitHubField:
+
+        return self.index.fields[name]
+    
+    def register_view(
+        self,
+        view: GitHubView,
+    ) -> None:
+
+        self.index.views[view.name] = view
+
+    def get_view(
+        self,
+        name: str,
+    ) -> GitHubView:
+
+        return self.index.views[name]

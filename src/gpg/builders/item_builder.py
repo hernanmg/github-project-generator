@@ -4,6 +4,7 @@ from gpg.domain import (
     Phase,
     Project,
     Task,
+    task,
 )
 from gpg.generation.generation_context import GenerationContext
 from gpg.infrastructure.github import context
@@ -46,7 +47,8 @@ class ItemBuilder:
         title=phase.name,
         )
 
-        context.github_items.append(
+        context.register_item(
+            task,
             github_item,
         )
 

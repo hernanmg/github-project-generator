@@ -16,12 +16,10 @@ class FieldValueAssigner:
         self,
         context: GenerationContext,
     ) -> None:
-
-        for item in context.github_items:
-            self._assign_item(
-                context,
-                item,
-            )
+        #
+        # Próximo ticket
+        #
+        pass
 
     def _assign_item(
         self,

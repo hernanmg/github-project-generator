@@ -28,7 +28,7 @@ class ViewBuilder:
                 layout=view.layout,
             )
 
-            context.github_views.append(
+            context.register_view(
                 github_view,
             )    
             

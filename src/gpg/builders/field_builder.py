@@ -35,7 +35,7 @@ class FieldBuilder:
                 field,
             )
 
-            context.github_fields.append(
+            context.register_field(
                 github_field,
             )
 
