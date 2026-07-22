@@ -1,5 +1,7 @@
 from typing import Any
 
+from distro import name
+
 from gpg.infrastructure.github import (
     GitHubContext,
     GraphQLClient,
@@ -44,9 +46,9 @@ class FieldRepository(BaseRepository):
     
 
     def create_text_field(
-        self,
-        project_id: str,
-        name: str,
+    self,
+    project_id: str,
+    name: str,
     ) -> GitHubField:
 
         data = self.mutation(
@@ -57,8 +59,8 @@ class FieldRepository(BaseRepository):
             },
         )
 
-        field = data["createProjectV2Field"]["projectV2Field"]
+        graphql_field = data["createProjectV2Field"]["projectV2Field"]
 
         return GitHubFieldMapper.from_graphql(
-        data["createProjectV2Field"]["projectV2Field"]
-    )
+            graphql_field,
+        )

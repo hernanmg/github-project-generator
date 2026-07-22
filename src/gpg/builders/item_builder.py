@@ -5,7 +5,11 @@ from gpg.domain import (
     Project,
     Task,
 )
+from gpg.generation.generation_context import GenerationContext
+from gpg.infrastructure.github import context
 from gpg.infrastructure.github.models import GitHubProject
+from gpg.infrastructure.github.models import github_item
+from gpg.infrastructure.github.models.github_item import GitHubItem
 from gpg.repositories import ItemRepository
 
 
@@ -21,74 +25,83 @@ class ItemBuilder:
 
     def build(
         self,
-        github_project: GitHubProject,
-        project: Project,
+        context: GenerationContext,
     ) -> None:
 
-        for phase in project.phases:
+        for phase in context.project.phases:
+
             self._create_phase(
-                github_project,
+                context,
                 phase,
             )
 
     def _create_phase(
         self,
-        github_project: GitHubProject,
+        context: GenerationContext,
         phase: Phase,
     ) -> None:
 
-        self._item_repository.create_draft_issue(
-            project_id=github_project.id,
-            title=phase.name,
+        github_item = self._item_repository.create_draft_issue(
+        project_id=context.github_project.id if context.github_project is not None else "",
+        title=phase.name,
         )
 
-        for epic in phase.epics:
-            self._create_epic(
-                github_project,
-                epic,
-            )
+        context.github_items.append(
+            github_item,
+        )
 
     def _create_epic(
         self,
         github_project: GitHubProject,
         epic: Epic,
-    ) -> None:
+    ) -> list[GitHubItem]:
 
-        self._item_repository.create_draft_issue(
+        items: list[GitHubItem] = []
+
+        epic_item = self._item_repository.create_draft_issue(
             project_id=github_project.id,
             title=epic.name,
         )
 
+        items.append(epic_item)
+
         for feature in epic.features:
-            self._create_feature(
-                github_project,
-                feature,
+            items.extend(
+                self._create_feature(
+                    github_project,
+                    feature,
+                )
             )
+
+        return items
 
     def _create_feature(
         self,
         github_project: GitHubProject,
         feature: Feature,
-    ) -> None:
+    ) -> list[GitHubItem]:
 
-        self._item_repository.create_draft_issue(
+        feature_item = self._item_repository.create_draft_issue(
             project_id=github_project.id,
             title=feature.name,
         )
 
-        for task in feature.tasks:
-            self._create_task(
-                github_project,
-                task,
-            )
+        return [
+            feature_item,
+        ]
+
 
     def _create_task(
         self,
         github_project: GitHubProject,
         task: Task,
-    ) -> None:
+    ) -> list[GitHubItem]:
 
-        self._item_repository.create_draft_issue(
+        task_item = self._item_repository.create_draft_issue(
             project_id=github_project.id,
             title=task.name,
         )
+
+        return [
+            task_item,
+        ]

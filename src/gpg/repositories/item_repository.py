@@ -55,7 +55,8 @@ class ItemRepository(BaseRepository):
                 "body": body,
             },
         )
+        graphql_item = data["addProjectV2DraftIssue"]["projectItem"]
 
         return GitHubItemMapper.from_graphql(
-            data["addProjectV2DraftIssue"]["projectItem"]
+            graphql_item
         )

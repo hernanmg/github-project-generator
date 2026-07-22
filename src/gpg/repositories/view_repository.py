@@ -59,7 +59,8 @@ class ViewRepository(BaseRepository):
                 "layout": layout,
             },
         )
-
+        graphql_view = data["createProjectV2View"]["view"]
+        
         return GitHubViewMapper.from_graphql(
-            data["createProjectV2View"]["projectV2View"]
+            graphql_view
         )

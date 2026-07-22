@@ -1,9 +1,12 @@
 from dataclasses import fields
 
+from matplotlib.style import context
+
 from gpg.domain import (
     CustomField,
     Project,
 )
+from gpg.generation.generation_context import GenerationContext
 from gpg.infrastructure.github.models import GitHubProject
 from gpg.infrastructure.github.models.github_field import GitHubField
 from gpg.infrastructure.github.models.github_field import GitHubField
@@ -21,27 +24,24 @@ class FieldBuilder:
         self._field_repository = field_repository
 
     def build(
-    self,
-    github_project: GitHubProject,
-    project: Project,
-    ) -> list[GitHubField]:
+        self,
+        context: GenerationContext,
+    ) -> None:
 
-        fields = []
+        for field in context.project.fields:
 
-        for field in project.fields:
-
-            fields.append(
-                self._create_field(
-                    github_project,
-                    field,
-                )
+            github_field = self._create_field(
+                context,
+                field,
             )
 
-        return fields
+            context.github_fields.append(
+                github_field,
+            )
 
     def _create_field(
         self,
-        github_project: GitHubProject,
+        context: GenerationContext,
         field: CustomField,
     ) -> GitHubField:
 
@@ -49,7 +49,7 @@ class FieldBuilder:
 
             case "TEXT":
                 return self._field_repository.create_text_field(
-                    github_project.id,
+                    context.github_project.id if context.github_project is not None else "",
                     field.name,
                 )
 

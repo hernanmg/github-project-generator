@@ -1,4 +1,5 @@
 from gpg.domain import Project, View
+from gpg.generation.generation_context import GenerationContext
 from gpg.infrastructure.github.models import GitHubProject
 from gpg.infrastructure.github.models.github_view import GitHubView
 from gpg.repositories import ViewRepository
@@ -16,21 +17,20 @@ class ViewBuilder:
 
     def build(
         self,
-        github_project: GitHubProject,
-        project: Project,
-    ) -> list[GitHubView]:
+        context: GenerationContext,
+    ) -> None:
 
-        views = []
+        for view in context.project.views:
 
-        for view in project.views:
-            views.append(
-                self._create_view(
-                    github_project,
-                    view,
-                )
+            github_view = self._view_repository.create_view(
+                project_id=context.github_project.id if context.github_project is not None else "",
+                name=view.name,
+                layout=view.layout,
             )
 
-        return views    
+            context.github_views.append(
+                github_view,
+            )    
             
 
     def _create_view(

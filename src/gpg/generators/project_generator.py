@@ -5,6 +5,7 @@ from gpg.builders import (
     ViewBuilder,
 )
 from gpg.domain import Project
+from gpg.generation.generation_context import GenerationContext
 from gpg.infrastructure.github.models import GitHubProject
 
 
@@ -30,25 +31,18 @@ class ProjectGenerator:
     def generate(
         self,
         project: Project,
-    ) -> GitHubProject:
+    ) -> GenerationContext:
 
-        github_project = self._project_builder.build(
-            project,
+        context = GenerationContext(
+            project=project,
         )
 
-        self._field_builder.build(
-            github_project,
-            project,
-        )
+        self._project_builder.build(context)
 
-        self._view_builder.build(
-            github_project,
-            project,
-        )
+        self._field_builder.build(context)
 
-        self._item_builder.build(
-            github_project,
-            project,
-        )
+        self._view_builder.build(context)
 
-        return github_project
+        self._item_builder.build(context)
+
+        return context

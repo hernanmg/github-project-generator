@@ -49,9 +49,11 @@ class ProjectRepository(BaseRepository):
             },
         )
 
+        graphql_project = data["createProjectV2"]["projectV2"]
+
         return GitHubProjectMapper.from_graphql(
-                data["createProjectV2"]["projectV2"]
-            )    
+            graphql_project,
+        )   
 
 
     def get_project(

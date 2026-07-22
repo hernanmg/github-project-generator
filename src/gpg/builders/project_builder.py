@@ -1,7 +1,8 @@
-from gpg.domain import Project
-from gpg.infrastructure.github.models import GitHubProject
-from gpg.repositories import ProjectRepository
+from matplotlib.style import context
 
+from gpg.domain import Project
+from gpg.repositories import ProjectRepository
+from gpg.generation import GenerationContext
 
 class ProjectBuilder:
     """Builds GitHub projects from domain projects."""
@@ -15,9 +16,11 @@ class ProjectBuilder:
 
     def build(
         self,
-        project: Project,
-    ) -> GitHubProject:
+        context: GenerationContext,
+    ) -> None:
 
-        return self._project_repository.create_project(
-            project.name,
+        context.github_project = (
+            self._project_repository.create_project(
+                context.project.name,
+            )
         )
