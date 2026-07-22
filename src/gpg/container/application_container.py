@@ -19,6 +19,7 @@ from gpg.repositories import (
     ViewRepository,
 )
 from gpg.generators import ProjectGenerator
+from gpg.assigners import FieldValueAssigner
 
 class ApplicationContainer:
 
@@ -90,4 +91,8 @@ class ApplicationContainer:
             self.field_builder,
             self.view_builder,
             self.item_builder,
+        )
+
+        self.field_value_assigner = FieldValueAssigner(
+            self.field_value_repository,
         )
