@@ -75,10 +75,17 @@ class FieldValueAssigner:
 
         github_item = context.get_item(task)
 
-        self._assign_status(
-            context,
-            github_item,
-            task,
+        status_field = context.get_field("Status")
+
+        option = status_field.get_option(
+            task.status,
+        )
+
+        self._repository.update_single_select(
+            project_id=context.github_project.id if context.github_project else "",
+            item_id=github_item.id,
+            field_id=status_field.id,
+            option_id=option.id,
         )
 
     def _assign_status(

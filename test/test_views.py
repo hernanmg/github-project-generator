@@ -2,7 +2,7 @@ from gpg.container import ApplicationContainer
 
 container = ApplicationContainer()
 
-project = container.project_repository.get_project(1)
+project = container.project_repository.get_project(3)
 
 views = container.view_repository.list_views(
     project.id if project is not None else "",

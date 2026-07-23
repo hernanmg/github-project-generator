@@ -48,62 +48,73 @@ class ItemBuilder:
         )
 
         context.register_item(
-            task,
+            phase,
             github_item,
+        )
+        for epic in phase.epics:
+            self._create_epic(
+            context,
+            epic,
         )
 
     def _create_epic(
         self,
-        github_project: GitHubProject,
+        context: GenerationContext,
         epic: Epic,
-    ) -> list[GitHubItem]:
+    ) -> None:
 
-        items: list[GitHubItem] = []
 
         epic_item = self._item_repository.create_draft_issue(
-            project_id=github_project.id,
+            project_id=context.github_project.id if context.github_project is not None else "",
             title=epic.name,
         )
 
-        items.append(epic_item)
-
+        context.register_item(
+            epic,
+            epic_item,
+        )
+        
         for feature in epic.features:
-            items.extend(
-                self._create_feature(
-                    github_project,
+            self._create_feature(
+                    context,
                     feature,
-                )
-            )
+                )     
 
-        return items
 
     def _create_feature(
         self,
-        github_project: GitHubProject,
+        context: GenerationContext,
         feature: Feature,
-    ) -> list[GitHubItem]:
+    ) -> None:
 
         feature_item = self._item_repository.create_draft_issue(
-            project_id=github_project.id,
+            project_id=context.github_project.id if context.github_project is not None else "",
             title=feature.name,
         )
 
-        return [
+        context.register_item(
+            feature,
             feature_item,
-        ]
-
+        )
+        
+        for task in feature.tasks:
+            self._create_task(
+                context,
+                task,
+            )
 
     def _create_task(
         self,
-        github_project: GitHubProject,
+        context: GenerationContext,
         task: Task,
-    ) -> list[GitHubItem]:
+    ) -> None:
 
         task_item = self._item_repository.create_draft_issue(
-            project_id=github_project.id,
+            project_id=context.github_project.id if context.github_project is not None else "",
             title=task.name,
         )
 
-        return [
+        context.register_item(
+            task,
             task_item,
-        ]
+        )
