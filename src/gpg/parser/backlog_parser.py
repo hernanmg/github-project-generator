@@ -46,6 +46,7 @@ class BacklogParser:
                                 "description",
                                 "",
                             ),
+                            status=task_data.get("status", "Todo"),
                         )
                     )
 

@@ -8,5 +8,5 @@ class Task(Entity):
     """Represents the smallest unit of work."""
 
     name: str
-    status: str
+    status: str = "Todo"
     description: str = ""
