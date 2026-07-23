@@ -16,6 +16,7 @@ class ProjectGenerator:
         field_builder: FieldBuilder,
         view_builder: ViewBuilder,
         item_builder: ItemBuilder,
+        
     ) -> None:
 
         self._project_builder = project_builder
@@ -42,5 +43,7 @@ class ProjectGenerator:
         self._view_builder.build(context)
 
         self._item_builder.build(context)
+
+        # self._field_value_assigner.assign(context)
 
         return context

@@ -38,3 +38,21 @@ class FieldValueRepository(BaseRepository):
                 "value": value,
             },
         )
+    
+    def update_single_select(
+        self,
+        project_id: str,
+        item_id: str,
+        field_id: str,
+        option_id: str,
+    ) -> None:
+
+        self.mutation(
+            "update_single_select_field.graphql",
+            {
+                "projectId": project_id,
+                "itemId": item_id,
+                "fieldId": field_id,
+                "optionId": option_id,
+            },
+        )
