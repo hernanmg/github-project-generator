@@ -63,3 +63,11 @@ class GenerationContext:
     ) -> GitHubView:
 
         return self.index.views[name]
+    
+
+    def has_field(
+        self,
+        name: str,
+    ) -> bool:
+
+        return name in self.index.fields

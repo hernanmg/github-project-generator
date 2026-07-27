@@ -11,6 +11,7 @@ from gpg.domain.custom_field import CustomField
 from gpg.domain.label import Label
 from gpg.domain.milestone import Milestone
 from gpg.domain.view import View
+from gpg.domain.field_option import FieldOption
 
 
 __all__ = [
@@ -29,4 +30,5 @@ __all__ = [
     "Label",
     "Milestone",
     "View",
+    "FieldOption",
 ]

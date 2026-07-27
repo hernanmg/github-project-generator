@@ -25,8 +25,19 @@ epics:
           - id: entities
             name: Create entities
 
+            fields:
+
+              Status: Todo
+
+              Priority: Low
+
           - id: relationships
             name: Implement relationships
+            fields:
+
+              Status: Todo
+
+              Priority: Low
 
       - id: parser
 
@@ -50,11 +61,24 @@ epics:
 
         tasks:
 
-          - name: Implement Login
+          - id: implement-login            
+            name: Implement Login
             status: Todo
 
-          - name: OAuth
-            status: In Progress
+          - id: oauth
+            name: OAuth
 
-          - name: Tests
-            status: Done
+            fields:
+
+              Status: In Progress
+
+              Priority: High
+
+          - id: tests
+            name: Tests
+
+            fields:
+
+              Status: Done
+
+              Priority: Medium

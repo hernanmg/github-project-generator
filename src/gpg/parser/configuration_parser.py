@@ -59,6 +59,12 @@ class ConfigurationParser:
 
         project.views = self.views_parser.parse(
             self.yaml_parser.parse(
+                project_directory / "task.yaml"
+            )
+        )
+
+        project.views = self.views_parser.parse(
+            self.yaml_parser.parse(
                 project_directory / "views.yaml"
             )
         )

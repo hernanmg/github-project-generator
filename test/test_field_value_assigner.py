@@ -7,12 +7,12 @@ from gpg.parser import ConfigurationParser
 
 container = ApplicationContainer()
 
-configuration = ConfigurationParser().parse(
-    Path("examples/demo")
+project = ConfigurationParser().parse(
+    Path("examples/enjoy-producciones")
 )
 
 context = container.project_generator.generate(
-    configuration.project,
+    project,
 )
 
 assigner = FieldValueAssigner(

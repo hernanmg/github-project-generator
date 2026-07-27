@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from gpg.domain.entity import Entity
 
@@ -10,3 +10,6 @@ class Task(Entity):
     name: str
     status: str = "Todo"
     description: str = ""
+    field_values: dict[str, str] = field(
+        default_factory=dict,
+    )

@@ -6,6 +6,7 @@ from gpg.domain import (
     Task,
 )
 from gpg.generation import GenerationContext
+from gpg.infrastructure.github.models.github_field import GitHubField
 from gpg.infrastructure.github.models.github_item import GitHubItem
 from gpg.repositories import FieldValueRepository
 
@@ -73,20 +74,21 @@ class FieldValueAssigner:
         task: Task,
     ) -> None:
 
+        print(task.name)
+        print(task.field_values)
+
         github_item = context.get_item(task)
+        
+        for field_name, value in task.field_values.items():
 
-        status_field = context.get_field("Status")
+            github_field = context.get_field(field_name)
 
-        option = status_field.get_option(
-            task.status,
-        )
-
-        self._repository.update_single_select(
-            project_id=context.github_project.id if context.github_project else "",
-            item_id=github_item.id,
-            field_id=status_field.id,
-            option_id=option.id,
-        )
+            self._assign_field(
+                context,
+                github_item,
+                github_field,
+                value,
+            )
 
     def _assign_status(
         self,
@@ -109,3 +111,26 @@ class FieldValueAssigner:
             field_id=status_field.id,
             option_id=option.id,
         )
+
+    def _assign_field(
+        self,
+        context: GenerationContext,
+        github_item: GitHubItem,
+        github_field: GitHubField,
+        value: str,
+    ) -> None:
+        
+       if github_field.data_type == "SINGLE_SELECT":
+
+            option = next(
+                option
+                for option in github_field.options
+                if option.name == value
+            )
+
+            self._repository.update_single_select(
+                project_id=context.github_project.id if context.github_project else "",
+                item_id=github_item.id,
+                field_id=github_field.id,
+                option_id=option.id,
+            ) 

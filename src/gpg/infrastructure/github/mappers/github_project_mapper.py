@@ -13,6 +13,6 @@ class GitHubProjectMapper:
             id=data["id"],
             number=data["number"],
             title=data["title"],
-            description=data.get("shortDescription"),
-            closed=data["closed"],
+            # description=data.get("shortDescription"),
+            # closed=data["closed"],
         )

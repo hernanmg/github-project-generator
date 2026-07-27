@@ -1,0 +1,22 @@
+mutation CreateNumberField(
+    $projectId: ID!
+    $name: String!
+) {
+    createProjectV2Field(
+        input: {
+            projectId: $projectId
+            name: $name
+            dataType: NUMBER
+        }
+    ) {
+        projectV2Field {
+            __typename
+
+            ... on ProjectV2Field {
+                id
+                name
+                dataType
+            }
+        }
+    }
+}

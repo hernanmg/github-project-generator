@@ -1,0 +1,39 @@
+mutation CreateSingleSelectField(
+    $projectId: ID!
+    $name: String!
+    $options: [ProjectV2SingleSelectFieldOptionInput!]!
+) {
+
+    createProjectV2Field(
+        input: {
+            projectId: $projectId
+            name: $name
+            dataType: SINGLE_SELECT
+            singleSelectOptions: $options
+        }
+    ) {
+
+        projectV2Field {
+
+            __typename
+
+            ... on ProjectV2SingleSelectField {
+
+                id
+
+                name
+
+                dataType
+
+                options {
+                    id
+                    name
+                }
+
+            }
+
+        }
+
+    }
+
+}

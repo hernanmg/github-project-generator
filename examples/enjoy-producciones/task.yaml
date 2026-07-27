@@ -1,0 +1,23 @@
+tasks:
+  - id: create-entities
+    name: Create entities
+
+    fields:
+      status: Todo
+      priority: High
+
+tasks:
+  - id: oauth
+    name: OAuth
+
+    fields:
+      status: In Progress
+      priority: Medium
+
+tasks:
+  - id: tests
+    name: Tests
+
+    fields:
+      status: Todo
+      priority: Low

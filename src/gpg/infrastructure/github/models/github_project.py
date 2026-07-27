@@ -6,5 +6,5 @@ class GitHubProject:
     id: str
     number: int
     title: str
-    description: str | None
-    closed: bool
+  #  description: str | None
+  #  closed: bool

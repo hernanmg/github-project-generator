@@ -85,14 +85,15 @@ class ApplicationContainer:
         self.item_builder = ItemBuilder(
             self.item_repository,
         )
-
+        self.field_value_assigner = FieldValueAssigner(
+            self.field_value_repository,
+        )
+        
         self.project_generator = ProjectGenerator(
             self.project_builder,
             self.field_builder,
             self.view_builder,
             self.item_builder,
+            self.field_value_assigner
         )
 
-        self.field_value_assigner = FieldValueAssigner(
-            self.field_value_repository,
-        )

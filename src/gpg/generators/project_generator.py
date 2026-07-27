@@ -1,3 +1,4 @@
+from gpg.assigners.field_value_assigner import FieldValueAssigner
 from gpg.builders import (
     FieldBuilder,
     ItemBuilder,
@@ -16,6 +17,7 @@ class ProjectGenerator:
         field_builder: FieldBuilder,
         view_builder: ViewBuilder,
         item_builder: ItemBuilder,
+        field_value_assigner: FieldValueAssigner,
         
     ) -> None:
 
@@ -26,6 +28,8 @@ class ProjectGenerator:
         self._view_builder = view_builder
 
         self._item_builder = item_builder
+        self._field_value_assigner = field_value_assigner
+        
 
     def generate(
         self,
@@ -40,10 +44,10 @@ class ProjectGenerator:
 
         self._field_builder.build(context)
 
-        self._view_builder.build(context)
+        # self._view_builder.build(context)
 
         self._item_builder.build(context)
 
-        # self._field_value_assigner.assign(context)
+        self._field_value_assigner.assign(context)
 
         return context

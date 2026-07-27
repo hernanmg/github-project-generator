@@ -2,15 +2,25 @@ fields:
   - id: priority
     name: Priority
     type: single_select
+    options:
+      - name: Low
+        color: GREEN
+
+      - name: Medium
+        color: YELLOW
+
+      - name: High
+        color: RED
 
   - id: status
     name: Status
     type: single_select
+    options:
+      - name: Todo
+        color: GRAY
 
-  - id: module
-    name: Module
-    type: text
+      - name: In Progress
+        color: BLUE
 
-  - id: estimate
-    name: Estimate
-    type: number
+      - name: Done
+        color: GREEN
